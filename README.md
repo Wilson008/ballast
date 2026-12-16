@@ -2,7 +2,7 @@
 
 **Open, offline memory-safety auditing for small C/C++ teams.**
 
-> Status: early design. There is no working code yet. This repository holds the design and the draft evidence format, and is open for comments.
+> Status: early design. There is no working code yet. This repository describes the design; a draft evidence format will be published here for comment.
 
 ## The problem
 
@@ -21,16 +21,16 @@ Ballast is a thin, open layer on top of analyzers people already use. It does no
 2. **Record.** Store every finding, and every decision about it, in an open, machine-readable evidence format that builds on [SARIF](https://www.oasis-open.org/committees/sarif/), the OASIS standard for static-analysis results.
 3. **Prioritize, with a human in charge.** A small model that runs locally *suggests* priority and classification. It never closes or hides a finding; only a person can.
 4. **Check fixes.** A suggested fix is shown to a reviewer only after it passes compilation, the project's existing tests and a sanitizer re-run. Passing these checks does not prove a fix correct, and Ballast will not claim that it does.
-5. **Report.** Produce an audit trail that a third party can re-check on their own machine.
+5. **Report.** Produce an audit trail that customers can review without the source code, and that an authorized auditor with the code and build environment can re-check independently.
 
 ## Design principles
 
 - **Nothing is silently dropped.** All raw findings are kept.
 - **Traceable.** Every decision records who made it, when, and what evidence supports it.
-- **Reproducible.** Another party can re-run the checks and get the same result.
+- **Reproducible.** Anyone with the code and build environment can re-run the checks and get the same result.
 - **Portable.** Evidence uses an open format, not a vendor-specific report.
 - **Offline by default.** Source code never has to leave the user's machine.
-- **Honest evaluation.** We will publish results, including false negatives (real issues ranked low) and cases where the model does not help.
+- **Honest evaluation.** We will publish results, including how often confirmed issues are given low priority and cases where the model does not help.
 
 ## Who it is for
 

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "cppcheck",
+          "version": "2.14",
+          "rules": [
+            { "id": "nullPointer", "shortDescription": { "text": "Possible null pointer dereference" } }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "nullPointer",
+          "level": "error",
+          "message": { "text": "Possible null pointer dereference: frame" },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": { "uri": "src/parser/frame.c" },
+                "region": { "startLine": 142 }
+              }
+            }
+          ],
+          "properties": {
+            "ballast": {
+              "findingId": "BAL-0001",
+              "status": "fixed",
+              "suggestion": {
+                "source": "local-model",
+                "model": "example-7b-q4 (illustrative)",
+                "suggestedPriority": "high",
+                "reason": "Reachable from network input parser (parse_frame)."
+              },
+              "decisions": [
+                {
+                  "decision": "confirmed",
+                  "by": "maintainer@example.org",
+                  "at": "2027-07-03T10:15:00Z",
+                  "rationale": "Reproduced with a malformed frame of length 0."
+                },
+                {
+                  "decision": "fixed",
+                  "by": "maintainer@example.org",
+                  "at": "2027-07-04T09:02:00Z",
+                  "rationale": "Added null check before dereference.",
+                  "revision": { "vcs": "git", "commit": "3f2c9e1" }
+                }
+              ],
+              "verification": [
+                { "check": "build", "command": "cmake --build build", "result": "pass", "revision": "3f2c9e1" },
+                { "check": "tests", "command": "ctest --test-dir build", "result": "pass", "revision": "3f2c9e1" },
+                { "check": "sanitizer", "command": "ASan + UBSan on test suite", "result": "pass", "revision": "3f2c9e1" },
+                { "check": "reanalysis", "command": "cppcheck --enable=all src/", "result": "finding-absent", "revision": "3f2c9e1" }
+              ],
+              "note": "Passing these checks does not prove the fix correct; it records which checks were run."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

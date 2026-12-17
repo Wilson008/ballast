@@ -2,7 +2,7 @@
 
 **Open, offline memory-safety auditing for small C/C++ teams.**
 
-> Status: early design. There is no working code yet. This repository describes the design; a draft evidence format will be published here for comment.
+> Status: early design. There is no working code yet. This repository describes the design; a first draft of the evidence format is in [docs/evidence-format.md](docs/evidence-format.md), with an [example](examples/null-deref-fixed.sarif.json).
 
 ## The problem
 
@@ -39,7 +39,8 @@ C/C++ teams of roughly 1–20 people with no dedicated security team: embedded a
 ## Roadmap (draft)
 
 - [ ] Interview small teams and maintainers about how they handle analyzer warnings today
-- [ ] Draft the evidence format as a SARIF extension, and invite public comment
+- [x] First draft of the evidence format as a SARIF extension ([draft 0.1](docs/evidence-format.md))
+- [ ] Invite public comment on the evidence format
 - [ ] Importers for two analyzers
 - [ ] Local-model prioritization, evaluated on public C/C++ projects
 - [ ] Fix suggestions that must pass build, test and sanitizer checks first
